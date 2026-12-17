@@ -1,0 +1,30 @@
+name: Update blackout dates
+
+on:
+  schedule:
+    - cron: "0 21 * * 0"   # Mondays 8 am Sydney (summer), 7 am (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the RBA schedule and rebuild the JSON
+        run: python3 scripts/update_dates.py
+      # Changes go through a pull request so a person sees a moved or new meeting before the app does.
+      - name: Open a pull request if the dates changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: bot/update-blackout-dates
+          title: "Update blackout dates from the RBA schedule"
+          commit-message: "Update blackout dates from the RBA schedule"
+          body: "The weekly check found new or changed Monetary Policy Board dates. Compare with the staff intranet page, then merge to publish them to the app."
+          add-paths: data/blackout-periods.json
