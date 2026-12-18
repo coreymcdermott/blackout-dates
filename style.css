@@ -1,0 +1,5 @@
+body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; color: #1c1c1e; background: #fff; }
+h1 { font-size: 30px; margin: 0 0 4px; } h2 { font-size: 20px; margin-top: 32px; }
+.lead { color: #555; margin-top: 0; } .note { background: #f4f4f6; border-radius: 12px; padding: 14px 16px; }
+a { color: #1E7A3C; } footer { margin-top: 48px; color: #777; font-size: 14px; }
+@media (prefers-color-scheme: dark) { body { background: #000; color: #f2f2f7; } .lead, footer { color: #aaa; } .note { background: #1c1c1e; } a { color: #4cc274; } }
